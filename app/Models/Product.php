@@ -8,9 +8,6 @@ use Illuminate\Support\Str;
 
 class Product extends Model
 {
-    /**
-     * Daftar kategori beserta ikon Bootstrap Icons-nya.
-     */
     public const CATEGORIES = [
         'Pakaian' => 'bi-bag',
         'Aksesoris' => 'bi-watch',
@@ -18,18 +15,18 @@ class Product extends Model
         'Drinkware' => 'bi-cup-hot',
     ];
 
-    /**
-     * Batas stok yang dianggap menipis.
-     */
     public const LOW_STOCK = 5;
 
-    // CATATAN KELAS: $fillable sengaja belum diisi.
-    // Pada bagian Create, mahasiswa akan menemui MassAssignmentException
-    // lalu memperbaikinya di sini.
+    protected $fillable = [
+        'name',
+        'slug',
+        'category',
+        'price',
+        'stock',
+        'description',
+        'is_featured',
+    ];
 
-    /**
-     * Inisial nama produk (dipakai pada thumbnail), misalnya "Jaket Almamater" => "JA".
-     */
     protected function initials(): Attribute
     {
         return Attribute::get(
