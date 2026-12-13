@@ -1,8 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\ProductController as AdminProductController;
-use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
@@ -12,11 +11,8 @@ use Illuminate\Support\Facades\Route;
 | Halaman publik
 |--------------------------------------------------------------------------
 */
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/products', [ShopController::class, 'index'])->name('shop.index');
-// {product:slug} = route model binding memakai kolom slug, bukan id.
-Route::get('/products/{product:slug}', [ShopController::class, 'show'])->name('shop.show');
-Route::view('/styleguide', 'styleguide')->name('styleguide');
+Route::get('/', [ShopController::class, 'index'])->name('home');
+Route::get('/produk/{product:slug}', [ShopController::class, 'show'])->name('products.show');
 
 /*
 |--------------------------------------------------------------------------
@@ -29,13 +25,14 @@ Route::post('/logout', [LoginController::class, 'destroy'])->name('logout')->mid
 
 /*
 |--------------------------------------------------------------------------
-| Panel admin (wajib login dan admin)
+| Panel admin (wajib login)
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'catat'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Saat ini hanya Read. Pada praktikum CRUD, baris di bawah diganti dengan:
-    Route::resource('products', AdminProductController::class)->except('show');
-    // Route::get('/products', [AdminProductController::class, 'index'])->name('products.index');
+    Route::resource('products', ProductController::class)->except(['show', 'destroy']);
+    Route::delete('/products/{product}', [ProductController::class, 'destroy'])
+        ->name('products.destroy')
+        ->middleware('admin');
 });
