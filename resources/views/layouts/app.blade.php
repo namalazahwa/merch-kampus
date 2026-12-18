@@ -16,8 +16,8 @@
         <div class="collapse navbar-collapse" id="nav">
             <ul class="navbar-nav me-auto ms-lg-4">
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Beranda</a></li>
-                <li class="nav-item"><a class="nav-link {{ request()->routeIs('shop.*') ? 'active' : '' }}" href="{{ route('shop.index') }}">Produk</a></li>
-                <li class="nav-item"><a class="nav-link {{ request()->routeIs('styleguide') ? 'active' : '' }}" href="{{ route('styleguide') }}">Panduan Desain</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}" href="{{ route('home') }}">Produk</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->is('pesan') ? 'active' : '' }}" href="{{ url('/pesan') }}">Form Pesanan</a></li>
             </ul>
             <div class="d-flex align-items-center gap-2">
                 <button type="button" class="btn btn-outline-secondary rounded-3" data-theme-toggle aria-label="Ganti tema">
@@ -47,8 +47,8 @@
             <div class="col-6 col-md-3">
                 <div class="fw-semibold text-white mb-2">Jelajahi</div>
                 <ul class="list-unstyled mb-0">
-                    <li><a href="{{ route('shop.index') }}">Semua produk</a></li>
-                    <li><a href="{{ route('styleguide') }}">Panduan desain</a></li>
+                    <li><a href="{{ route('home') }}">Semua produk</a></li>
+                    <li><a href="{{ url('/pesan') }}">Form pesanan</a></li>
                 </ul>
             </div>
             <div class="col-6 col-md-4">

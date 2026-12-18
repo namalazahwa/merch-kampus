@@ -4,15 +4,22 @@
 
 @section('content')
 <section class="container py-5">
+    @if (isset($suhu) && $suhu !== null)
+        <div class="alert alert-info mb-4 d-flex align-items-center gap-2 rounded-3">
+            <i class="bi bi-cloud-sun fs-5"></i>
+            <span>Cuaca Jakarta saat ini: <strong>{{ $suhu }} °C</strong></span>
+        </div>
+    @endif
+
     <div class="mb-4">
         <p class="text-brand fw-semibold mb-1">Katalog</p>
         <h1 class="section-title h2 mb-0">Semua produk</h1>
     </div>
 
     <div class="d-flex flex-wrap gap-2 mb-4">
-        <a href="{{ route('shop.index') }}" class="chip {{ $activeCategory ? '' : 'active' }}"><i class="bi bi-grid"></i>Semua</a>
+        <a href="{{ route('home') }}" class="chip {{ $activeCategory ? '' : 'active' }}"><i class="bi bi-grid"></i>Semua</a>
         @foreach (\App\Models\Product::CATEGORIES as $name => $icon)
-            <a href="{{ route('shop.index', ['category' => $name]) }}" class="chip {{ $activeCategory === $name ? 'active' : '' }}">
+            <a href="{{ route('home', ['category' => $name]) }}" class="chip {{ $activeCategory === $name ? 'active' : '' }}">
                 <i class="bi {{ $icon }}"></i>{{ $name }}
             </a>
         @endforeach
@@ -26,7 +33,7 @@
                 <div class="text-center py-5">
                     <i class="bi bi-inbox fs-1 text-body-secondary"></i>
                     <p class="mt-2 mb-3 text-body-secondary">Belum ada produk pada kategori ini.</p>
-                    <a href="{{ route('shop.index') }}" class="btn btn-outline-brand">Lihat semua produk</a>
+                    <a href="{{ route('home') }}" class="btn btn-outline-brand">Lihat semua produk</a>
                 </div>
             </div>
         @endforelse

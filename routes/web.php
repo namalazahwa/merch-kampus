@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PesananController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
@@ -11,9 +12,10 @@ use Illuminate\Support\Facades\Route;
 | Halaman publik
 |--------------------------------------------------------------------------
 */
-Route::get('/', [ShopController::class, 'index'])->name('home');
+Route::get('/', [ShopController::class, 'home'])->name('home');
+Route::get('/produk', [ShopController::class, 'index'])->name('shop.index');
 Route::get('/produk/{product:slug}', [ShopController::class, 'show'])->name('products.show');
-
+Route::view('/panduan-desain', 'styleguide')->name('styleguide');
 /*
 |--------------------------------------------------------------------------
 | Login
@@ -36,3 +38,11 @@ Route::middleware(['auth', 'catat'])->prefix('admin')->name('admin.')->group(fun
         ->name('products.destroy')
         ->middleware('admin');
 });
+
+/*
+|--------------------------------------------------------------------------
+| Form Pesanan (API Wilayah Indonesia)
+|--------------------------------------------------------------------------
+*/
+Route::get('/pesan', [PesananController::class, 'create']);
+Route::get('/pesan/kota/{id}', [PesananController::class, 'kota']);
