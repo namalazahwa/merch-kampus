@@ -10,16 +10,28 @@ class PesananController extends Controller
 
     public function create()
     {
-        $res = Http::timeout(5)->get("{$this->baseUrl}/provinces.json");
-        $provinsi = $res->successful() ? $res->json() : [];
+        $provinsi = [];
+
+        try {
+            $res = Http::timeout(5)->get("{$this->baseUrl}/provinces.json");
+            if ($res->successful()) {
+                $provinsi = $res->json();
+            }
+        } catch (\Throwable $e) {
+            // Jika internet mati / API gagal, biarkan dropdown provinsi kosong
+            $provinsi = [];
+        }
 
         return view('pesan', compact('provinsi'));
     }
 
     public function kota($idProvinsi)
     {
-        $res = Http::timeout(5)->get("{$this->baseUrl}/regencies/{$idProvinsi}.json");
-
-        return response()->json($res->successful() ? $res->json() : []);
+        try {
+            $res = Http::timeout(5)->get("{$this->baseUrl}/regencies/{$idProvinsi}.json");
+            return response()->json($res->successful() ? $res->json() : []);
+        } catch (\Throwable $e) {
+            return response()->json([]);
+        }
     }
 }
